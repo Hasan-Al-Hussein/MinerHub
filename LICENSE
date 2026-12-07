@@ -1,0 +1,19 @@
+Copyright (c) 2026 Hasan Al Hussein. All rights reserved.
+
+This source code is provided solely for recruitment evaluation and portfolio
+demonstration. It is not open source and is not licensed for any other use.
+
+You may view and run this code locally for the purpose of evaluating the
+author's application. Commercial use, redistribution, sublicensing, or
+integration into production systems requires the author's prior written
+permission.
+
+The application uses fictional data only. It does not communicate with real
+mining hardware or any company infrastructure.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+Third-party dependencies (Laravel, Fortify, Tailwind CSS and others installed
+via Composer and npm) remain under their own licences.

@@ -1,0 +1,197 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+/* ---------------------------------------------------------------
+   Design tokens: warm neutral workspace, navy chrome, muted teal
+   as the action colour, amber reserved for mining details/warnings.
+   --------------------------------------------------------------- */
+@theme {
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+    --color-canvas: #f6f5f1;
+    --color-surface: #ffffff;
+    --color-sunken: #f1efe9;
+    --color-line: #e6e2d8;
+    --color-line-strong: #d3cec2;
+    --color-ink: #13202f;
+    --color-ink-2: #4a5464;
+    --color-ink-3: #7f8794;
+
+    --color-navy-950: #0a1422;
+    --color-navy-900: #0e1b2c;
+    --color-navy-800: #16263b;
+    --color-navy-700: #22364f;
+    --color-navy-300: #94a3b8;
+    --color-navy-200: #c3cedb;
+
+    --color-brand-50: #ebf4f2;
+    --color-brand-100: #d2e8e3;
+    --color-brand-200: #a8d2c9;
+    --color-brand-400: #4aa497;
+    --color-brand-500: #2a8a80;
+    --color-brand-600: #187369;
+    --color-brand-700: #115d56;
+    --color-brand-800: #0d4945;
+
+    --shadow-panel: 0 1px 0 rgb(19 32 47 / 0.03), 0 1px 2px rgb(19 32 47 / 0.05);
+    --shadow-pop: 0 12px 32px -8px rgb(14 27 44 / 0.28), 0 2px 6px rgb(14 27 44 / 0.12);
+
+    --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { font-feature-settings: 'ss02'; }
+    ::selection { background: var(--color-brand-100); color: var(--color-ink); }
+    :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+@layer components {
+    /* Surfaces */
+    .panel { @apply rounded-lg border border-line bg-surface shadow-panel; }
+    .panel-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3.5; }
+    .panel-title { @apply text-[14px] font-semibold text-ink; }
+    .panel-sub { @apply mt-0.5 text-xs text-ink-3; }
+
+    /* Typography */
+    .page-title { @apply text-[26px] leading-8 font-semibold tracking-[-0.02em] text-ink; }
+    .mono { @apply font-mono text-[12.5px] tracking-[-0.01em]; }
+    .kbd-chip { @apply inline-flex max-w-full items-center rounded border border-line bg-sunken px-1.5 py-px font-mono text-[12px] text-ink-2; }
+
+    /* Forms */
+    .label { @apply text-[13px] font-medium text-ink; }
+    .input {
+        @apply block h-10 w-full rounded-md border border-line-strong bg-white px-3 text-sm text-ink
+               shadow-[inset_0_1px_1px_rgb(19_32_47/0.04)] transition-[border-color,box-shadow] duration-150
+               placeholder:text-ink-3/80 focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/15 focus:outline-none;
+    }
+    .input-invalid { @apply border-red-400 focus:border-red-500 focus:ring-red-500/15; }
+    .field-error { @apply mt-1.5 flex items-start gap-1.5 text-[12.5px] text-red-700; }
+    .hint { @apply mt-1.5 text-[12.5px] text-ink-3; }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md px-3.5 text-sm font-medium whitespace-nowrap
+               transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out
+               active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-sm { @apply h-8 px-2.5 text-[13px]; }
+    .btn-primary { @apply bg-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(13_73_69/0.35)] hover:bg-brand-700; }
+    .btn-secondary { @apply border border-line-strong bg-white text-ink shadow-panel hover:border-ink-3/50 hover:bg-canvas; }
+    .btn-ghost { @apply text-ink-2 hover:bg-sunken hover:text-ink; }
+    .btn-danger { @apply border border-red-200 bg-white text-red-700 hover:border-red-300 hover:bg-red-50; }
+    .icon-btn { @apply inline-grid size-8 cursor-pointer place-items-center rounded-md text-ink-3 transition-colors duration-150 hover:bg-sunken hover:text-ink; }
+
+    /* Navigation (dark sidebar) */
+    .nav-item { @apply flex h-9 items-center gap-3 rounded-md px-3 text-[13.5px] font-medium whitespace-nowrap text-navy-200 transition-colors duration-150 hover:bg-white/[0.05] hover:text-white; }
+    .nav-item svg { @apply text-navy-300 transition-colors duration-150; }
+    .nav-item[aria-current='page'] { @apply bg-white/[0.08] text-white; }
+    .nav-item[aria-current='page'] svg { @apply text-brand-200; }
+
+    /* Data table */
+    .data-table { @apply w-full border-collapse text-left text-sm; }
+    .data-table th { @apply h-10 border-b border-line bg-canvas/70 px-4 text-[11.5px] font-medium tracking-[0.06em] whitespace-nowrap text-ink-3 uppercase first:pl-5 last:pr-5; }
+    .data-table td { @apply border-b border-line/80 px-4 py-3 align-middle first:pl-5 last:pr-5; }
+    .data-table tbody tr { @apply transition-colors duration-150 hover:bg-canvas/60; }
+    .data-table tbody tr:last-child td { @apply border-b-0; }
+
+    /* Icon tile used in metrics and empty states */
+    .icon-tile { @apply grid size-8 shrink-0 place-items-center rounded-md bg-brand-50 text-brand-700 ring-1 ring-brand-100 ring-inset; }
+    .icon-tile-amber { @apply bg-amber-50 text-amber-700 ring-amber-200/70; }
+
+    /* Audit diff */
+    .diff { @apply overflow-hidden rounded-md border border-line; }
+    .diff-row { @apply grid grid-cols-[4.75rem_minmax(0,1fr)] items-baseline; }
+    .diff-row + .diff-row { @apply border-t border-line; }
+    .diff-tag { @apply self-stretch border-r border-line px-2.5 py-2 text-[11px] font-medium tracking-[0.05em] uppercase; }
+    .diff-val { @apply px-3 py-2 font-mono text-[12.5px] break-all; }
+    .diff-old { @apply bg-[#fbf7f3]; }
+    .diff-old .diff-tag { @apply text-ink-3; }
+    .diff-old .diff-val { @apply text-ink-3 line-through decoration-ink-3/40; }
+    .diff-new { @apply bg-brand-50/60; }
+    .diff-new .diff-tag { @apply text-brand-700; }
+    .diff-new .diff-val { @apply text-ink; }
+
+    /* Upload drop zone */
+    .dropzone { @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-line-strong bg-canvas/50 px-6 py-7 text-center transition-colors duration-150 hover:border-brand-400 hover:bg-brand-50/40; }
+    .dropzone.is-dragging, .dropzone:focus-within { @apply border-brand-500 bg-brand-50/60; }
+
+    /* Live protocol hint under pool URL inputs */
+    .proto-hint { @apply mt-2 flex items-center gap-2 text-[12.5px] text-ink-3; }
+    .proto-hint [data-when] { display: none; }
+    .proto-hint[data-state='tcp'] [data-when='tcp'],
+    .proto-hint[data-state='ssl'] [data-when='ssl'],
+    .proto-hint[data-state='unknown'] [data-when='unknown'] { display: inline-flex; align-items: center; gap: 0.5rem; }
+}
+
+/* ---------------------------------------------------------------
+   Tooltip (hover + keyboard focus)
+   --------------------------------------------------------------- */
+.tip-wrap { position: relative; display: inline-flex; }
+.tip-trigger { display: inline-grid; place-items: center; color: var(--color-ink-3); border-radius: 999px; cursor: help; transition: color 150ms; }
+.tip-trigger:hover, .tip-trigger:focus-visible { color: var(--color-brand-600); }
+.tip {
+    position: absolute; left: 50%; top: calc(100% + 8px); z-index: 40;
+    width: max-content; max-width: 15.5rem; padding: 8px 10px; border-radius: 6px;
+    background: var(--color-navy-900); color: #e3e9f0; box-shadow: var(--shadow-pop);
+    font: 400 12px/1.5 var(--font-sans); letter-spacing: 0; text-transform: none; text-align: left; white-space: normal;
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -3px);
+    transition: opacity 150ms var(--ease-out-soft), transform 150ms var(--ease-out-soft), visibility 150ms;
+}
+.tip-wrap:hover .tip, .tip-wrap:focus-within .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ---------------------------------------------------------------
+   Drawer (native <dialog>)
+   --------------------------------------------------------------- */
+dialog.drawer {
+    margin: 0 0 0 auto; padding: 0; border: 0; height: 100dvh; max-height: 100dvh;
+    width: min(30rem, 100vw); max-width: 100vw; background: var(--color-surface); color: var(--color-ink);
+    box-shadow: var(--shadow-pop);
+}
+dialog.drawer::backdrop { background: rgb(10 20 34 / 0.42); }
+dialog.drawer[open] { animation: drawer-in 220ms var(--ease-out-soft); }
+dialog.drawer[open]::backdrop { animation: fade-in 220ms ease-out; }
+dialog.drawer.is-closing { animation: drawer-out 170ms ease-in forwards; }
+dialog.drawer.is-closing::backdrop { animation: fade-out 170ms ease-in forwards; }
+
+@media (scripting: none) {
+    [data-dialog-open], [data-dialog-close] { display: none; }
+
+    dialog.drawer {
+        display: block;
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        margin-top: 1.5rem;
+        border: 1px solid var(--color-line);
+        border-radius: 0.5rem;
+    }
+}
+
+/* ---------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------- */
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes drawer-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes drawer-out { to { opacity: 0; transform: translateX(28px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes highlight { from { background-color: var(--color-brand-100); } to { background-color: transparent; } }
+
+.animate-enter { animation: enter 260ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.animate-highlight { animation: highlight 1.6s ease-out 250ms backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, dialog.drawer::backdrop {
+        animation-duration: 1ms !important; animation-delay: 0ms !important;
+        transition-duration: 1ms !important; scroll-behavior: auto !important;
+    }
+}
